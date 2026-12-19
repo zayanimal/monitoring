@@ -337,7 +337,8 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "continuous-RdYlGr"
+            "fixedColor": "red",
+            "mode": "fixed"
           },
           "custom": {
             "axisBorderShow": false,
@@ -426,20 +427,19 @@
     }
   ],
   "preload": false,
-  "refresh": "30s",
   "schemaVersion": 42,
   "tags": [],
   "templating": {
     "list": []
   },
   "time": {
-    "from": "2026-11-14T21:00:00.000Z",
-    "to": "2026-11-15T20:59:59.000Z"
+    "from": "now-6h",
+    "to": "now"
   },
   "timepicker": {},
   "timezone": "browser",
   "title": "Инженерные системы",
   "uid": "adrkqkl",
-  "version": 33,
+  "version": 34,
   "weekStart": ""
 }

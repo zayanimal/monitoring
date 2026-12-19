@@ -50,11 +50,6 @@ services:
     image: temperature-exporter:latest
     container_name: temperature-exporter
     restart: unless-stopped
-    environment:
-      - WEBSOCKET_DELAY=${WEBSOCKET_DELAY}
-      - WEBSOCKET_URL=${WEBSOCKET_URL}
-      - WEBSOCKET_USER=${WEBSOCKET_USER}
-      - WEBSOCKET_PASS=${WEBSOCKET_PASS}
     ports:
       - "1099:8080"
     networks:
@@ -64,6 +59,24 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    env_file:
+      - env/temperature.env
+
+  mqtt-politech-exporter:
+    image: mqtt-politech-exporter:latest
+    container_name: mqtt-politech-exporter
+    restart: unless-stopped
+    ports:
+      - "9400:9400"
+    networks:
+      - monitoring
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    env_file:
+      - env/mqtt-politech.env
 
   mktxp:
     image: guenterbailey/mktxp:bookworm-latest
